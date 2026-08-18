@@ -1,0 +1,26 @@
+version: v1.0
+
+name: "Ubuntu 22.04 Telegram Remote"
+
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2204
+
+blocks:
+  - name: "Telegram"
+    task:
+      jobs:
+        - name: "Remote Controller"
+          env_vars:
+            - name: TELEGRAM_TOKEN
+              value: "8676569177:AAEaPzSfquGxskRCzGMNX18ovbyr9DTmVwQ"
+            - name: TELEGRAM_CHAT_ID
+              value: "7152889215"
+          commands:
+            - "echo Ubuntu 22.04 started"
+            - "cat /etc/os-release"
+            - "uname -a"
+            - "curl -fsS -X POST \"https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage\" --data-urlencode \"chat_id=${TELEGRAM_CHAT_ID}\" --data-urlencode \"text=Ubuntu 22.04 ONLINE\""
+            - "curl -fsS \"https://api.telegram.org/bot${TELEGRAM_TOKEN}/getMe\""
+            - "sleep 10
